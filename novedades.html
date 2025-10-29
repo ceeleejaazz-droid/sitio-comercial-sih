@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Makeup Butterfly — Novedades</title>
+  <meta name="description" content="Novedades: próximos lanzamientos y productos que llegarán a Makeup Butterfly. Suscribite para recibir avisos." />
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="novedades.css">
+</head>
+<body>
+  <header>
+    <h1>Makeup butterfly</h1>
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html#productos">Inicio</a>
+      <a href="nosotras.html">Nosotras</a>
+      <a href="contacto.html">Contactanos</a>
+      <a href="novedades.html">Novedades</a>
+      <button id="carrito-btn" aria-label="Abrir carrito">🛒</button>
+    </nav>
+  </header>
+
+  <!-- CARRITO -->
+  <div id="carrito" aria-hidden="true">
+      <ul id="listaCarrito"></ul>
+      <div id="totalProductos" style="font-weight:bold; margin-top:10px;"></div>
+      <button id="vaciarCarrito">Vaciar Carrito</button>
+  </div>
+
+  <main class="container" id="main">
+    <section class="hero" aria-labelledby="titulo-novedades">
+      <div class="hero-left">
+        <h2 id="titulo-novedades">Novedades — Próximos lanzamientos</h2>
+        <p class="lead">Acá vas a encontrar los productos que pronto llegarán a nuestra tienda. Suscribite para recibir un aviso cuando estén disponibles.</p>
+
+        <div class="grid productos" id="productos-nuevos" aria-live="polite">
+          <!-- Cards generadas por JS -->
+        </div>
+      </div>
+
+      <aside class="hero-aside" aria-label="Suscripción">
+        <div class="panel">
+          <h3>Suscribite</h3>
+          <p class="muted small">Recibí un mail cuando alguno de estos productos esté disponible.</p>
+          <form id="newsletter-form" class="subscribe" action="#" novalidate>
+            <input id="newsletter-email" type="email" placeholder="Tu email" aria-label="Email" required>
+            <button id="newsletter-btn" class="btn" type="submit">Avisame</button>
+          </form>
+          <div id="newsletter-msg" class="muted small" role="status" aria-live="polite"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="calendar" aria-label="Calendario de lanzamientos">
+      <h3>Calendario de lanzamientos</h3>
+      <div class="calendar-list">
+        <div class="calendar-item">
+          <div>
+            <strong>Noviembre</strong>
+            <div class="muted">Primera tanda de sombras edición limitada</div>
+            <img src="sombra edicion limitada.webp" alt="sombras edición limitada" class="producto" />
+          </div>
+          <div class="badge">Disponible pronto</div>
+        </div>
+
+        <div class="calendar-item">
+          <div>
+            <strong>Diciembre</strong>
+            <div class="muted">Sets de regalo + óleos capilares</div>
+            <img src="set de regalo.webp" alt="set + oleo capilar" class="producto" >
+          </div>
+          <div class="badge">Preventa</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © Makeup butterfly — Todos los derechos reservados
+    </footer>
+  </main>
+
+  <!-- Modal para "Avisame" -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <button class="close-btn" id="modal-close" aria-label="Cerrar">✖</button>
+      <h4 id="modal-title">Avisame cuando llegue</h4>
+      <p id="modal-sub" class="muted small">Ingrese tu email para recibir una notificación.</p>
+      <form id="modal-form" class="modal-form" novalidate>
+        <input id="modal-email" type="email" placeholder="tu@email.com" required>
+        <button id="modal-submit" class="btn" type="submit">Enviar</button>
+      </form>
+      <div id="modal-msg" class="muted small" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="scrip.js"></script>
+  <script src="novedades.js"></script>
+</body>
+</html>

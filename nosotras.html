@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotras - Make up butterfly</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Make up butterfly</h1>
+        <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+        <nav class="nav-links">
+            <a href="index.html#productos">Inicio</a>
+            <a href="nosotras.html">Nosotras</a>
+            <a href="contacto.html">Contactanos</a>
+            <a href="novedades.html">Novedades</a>
+            <button id="carrito-btn">🛒</button>
+        </nav>
+    </header>
+
+    <!-- CARRITO -->
+    <div id="carrito">
+        <ul id="listaCarrito"></ul>
+        <div id="totalProductos" style="font-weight:bold; margin-top:10px;"></div>
+        <button id="vaciarCarrito">Vaciar Carrito</button>
+    </div>
+
+    <!-- SECCIÓN NOSOTROS -->
+    <main>
+         <section class="nosotras">
+        <div class="contenedor-nosotras">
+            <img src="ft de las 2.jpg" alt="Nosotras" class="imagen-nosotras">
+            <div class="texto-nosotras">
+                <h2>Nosotras</h2>
+                <p>
+                    En <strong>Make up butterfly</strong> nos dedicamos a ofrecer productos de maquillaje de alta calidad para resaltar tu belleza natural. 
+                    Nuestro objetivo es brindarte una experiencia única al momento de elegir tus productos, combinando tendencias actuales con asesoramiento personalizado.
+                </p>
+                <p>
+                    Contamos con una amplia gama de labiales, bases, correctores, sombras y mucho más, 
+                    pensando siempre en la diversidad y necesidades de nuestros clientes. 
+                    ¡Tu satisfacción y confianza son nuestra prioridad!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; Make up butterfly - Todos los derechos reservados
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+    <!-- SCRIPT MENÚ -->
+    <script>
+        const toggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('.nav-links');
+        toggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+    </script>
+
+    <!-- SCRIPT CARRITO -->
+    <script>
+        const carritoBtn = document.getElementById('carrito-btn');
+        const carritoDiv = document.getElementById('carrito');
+        const listaCarrito = document.getElementById('listaCarrito');
+        const vaciarBtn = document.getElementById('vaciarCarrito');
+
+        // Inicializar carrito desde localStorage
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+        // Mostrar/ocultar carrito
+        carritoBtn.addEventListener('click', () => {
+            carritoDiv.classList.toggle('active');
+        });
+
+        // Vaciar carrito
+        vaciarBtn.addEventListener('click', () => {
+            carrito = [];
+            actualizarCarrito();
+        });
+
+        // Agregar producto con cantidad específica (desde index)
+        function agregarAlCarritoConCantidad(nombreProducto) {
+            const cantidad = parseInt(document.getElementById(nombreProducto + '-cantidad')?.textContent) || 1;
+            for (let i = 0; i < cantidad; i++) {
+                carrito.push(nombreProducto);
+            }
+            actualizarCarrito();
+        }
+
+        // Cambiar cantidad en la tarjeta (funciona si hay productos)
+        function cambiarCantidad(nombreProducto, valor) {
+            const span = document.getElementById(nombreProducto + '-cantidad');
+            if (!span) return;
+            let cantidad = parseInt(span.textContent) + valor;
+            if (cantidad < 1) cantidad = 1;
+            span.textContent = cantidad;
+        }
+
+        // Actualizar carrito visual y localStorage
+        function actualizarCarrito() {
+            listaCarrito.innerHTML = '';
+            carrito.forEach((producto) => {
+                const li = document.createElement('li');
+                li.textContent = producto;
+                listaCarrito.appendChild(li);
+            });
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+        }
+
+        // Actualizar al cargar la página
+        actualizarCarrito();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makeup butterfly</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Makeup butterfly</h1>
+        <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+        <nav class="nav-links" aria-label="Principal">
+            <a href="index.html#productos">Inicio</a>
+            <a href="nosotras.html">Nosotras</a>
+            <a href="contacto.html">Contactanos</a>
+            <a href="novedades.html">Novedades</a>
+            <button id="carrito-btn" aria-label="Abrir carrito">🛒</button>
+        </nav>
+    </header>
+
+    <!-- CARRITO -->
+    <div id="carrito" aria-hidden="true">
+        <ul id="listaCarrito"></ul>
+        <div id="totalProductos" style="font-weight:bold; margin-top:10px;"></div>
+        <button id="vaciarCarrito">Vaciar Carrito</button>
+    </div>
+
+    <!-- SECCIÓN PRODUCTOS -->
+    <main>
+        <section id="productos" class="productos">
+
+            <!-- Tarjeta 1 -->
+            <div class="card">
+                <img src="./gloss.jpg" alt="Lip Gloss">
+                <div class="card-titulo"><h3>Lip Gloss</h3></div>
+                <div class="card-descripcion">
+                    <p>$9.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('lip-gloss', -1)">-</button>
+                        <span id="qty-lip-gloss">1</span>
+                        <button onclick="cambiarCantidad('lip-gloss', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('lip-gloss')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card">
+                <img src="./base.jpg" alt="Base de Maquillaje">
+                <div class="card-titulo"><h3>Base de Maquillaje</h3></div>
+                <div class="card-descripcion">
+                    <p>$20.300</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('base', -1)">-</button>
+                        <span id="qty-base">1</span>
+                        <button onclick="cambiarCantidad('base', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('base')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="card">
+                <img src="./corrector.jpg" alt="Corrector de Ojos">
+                <div class="card-titulo"><h3>Corrector de Ojos</h3></div>
+                <div class="card-descripcion">
+                    <p>$15.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('corrector', -1)">-</button>
+                        <span id="qty-corrector">1</span>
+                        <button onclick="cambiarCantidad('corrector', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('corrector')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4 -->
+            <div class="card">
+                <img src="./arqueador.jpg" alt="Arqueador de Ojos">
+                <div class="card-titulo"><h3>Arqueador de Ojos</h3></div>
+                <div class="card-descripcion">
+                    <p>$9.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('arqueador', -1)">-</button>
+                        <span id="qty-arqueador">1</span>
+                        <button onclick="cambiarCantidad('arqueador', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('arqueador')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 5 -->
+            <div class="card">
+                <img src="./delineador liquido.jpg" alt="Delineador Líquido">
+                <div class="card-titulo"><h3>Delineador Líquido</h3></div>
+                <div class="card-descripcion">
+                    <p>$7.200</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('delineador-liquido', -1)">-</button>
+                        <span id="qty-delineador-liquido">1</span>
+                        <button onclick="cambiarCantidad('delineador-liquido', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('delineador-liquido')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 6 -->
+            <div class="card">
+                <img src="./delineador marron 2.png" alt="Delineador Marrón">
+                <div class="card-titulo"><h3>Delineador Marrón</h3></div>
+                <div class="card-descripcion">
+                    <p>$7.200</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('delineador-marron', -1)">-</button>
+                        <span id="qty-delineador-marron">1</span>
+                        <button onclick="cambiarCantidad('delineador-marron', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('delineador-marron')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 7 -->
+            <div class="card">
+                <img src="./delineador de labios.jpg" alt="Delineador de Labios">
+                <div class="card-titulo"><h3>Delineador de Labios</h3></div>
+                <div class="card-descripcion">
+                    <p>$6.800</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('delineador-labios', -1)">-</button>
+                        <span id="qty-delineador-labios">1</span>
+                        <button onclick="cambiarCantidad('delineador-labios', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('delineador-labios')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 8 -->
+            <div class="card">
+                <img src="./sombras.jpg" alt="Sombras de Ojos">
+                <div class="card-titulo"><h3>Sombras de Ojos</h3></div>
+                <div class="card-descripcion">
+                    <p>$18.300</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('sombras', -1)">-</button>
+                        <span id="qty-sombras">1</span>
+                        <button onclick="cambiarCantidad('sombras', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('sombras')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 9 -->
+            <div class="card">
+                <img src="./oleo.jpg" alt="Óleo Capilar">
+                <div class="card-titulo"><h3>Óleo Capilar</h3></div>
+                <div class="card-descripcion">
+                    <p>$30.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('oleo', -1)">-</button>
+                        <span id="qty-oleo">1</span>
+                        <button onclick="cambiarCantidad('oleo', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('oleo')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 10 -->
+            <div class="card">
+                <img src="skala rizos.jpg" alt="Crema Skala para rizos">
+                <div class="card-titulo"><h3>Crema Skala para rizos</h3></div>
+                <div class="card-descripcion">
+                    <p>$7.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('crema-skala-rizos', -1)">-</button>
+                        <span id="qty-crema-skala-rizos">1</span>
+                        <button onclick="cambiarCantidad('crema-skala-rizos', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('crema-skala-rizos')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 11 -->
+            <div class="card">
+                <img src="mascarilla rizadas.jpg" alt="Mascarilla para rizadas">
+                <div class="card-titulo"><h3>Mascarilla Skala para rizadas</h3></div>
+                <div class="card-descripcion">
+                    <p>$8.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('mascarilla-rizadas', -1)">-</button>
+                        <span id="qty-mascarilla-rizadas">1</span>
+                        <button onclick="cambiarCantidad('mascarilla-rizadas', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('mascarilla-rizadas')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 12 -->
+            <div class="card">
+                <img src="cepillo para rizadas.webp" alt="cepillo para rizadas">
+                <div class="card-titulo"><h3>Cepillo para rizadas</h3></div>
+                <div class="card-descripcion">
+                    <p>$5.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('cepillo-para-rizadas', -1)">-</button>
+                        <span id="qty-cepillo-para-rizadas">1</span>
+                        <button onclick="cambiarCantidad('cepillo-para-rizadas', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('cepillo-para-rizadas')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 13 -->
+            <div class="card">
+                <img src="sakala lacio.jpg" alt="sakala lacio">
+                <div class="card-titulo"><h3>Crema Skala para lacias</h3></div>
+                <div class="card-descripcion">
+                    <p>$7.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('skala-lacio', -1)">-</button>
+                        <span id="qty-skala-lacio">1</span>
+                        <button onclick="cambiarCantidad('skala-lacio', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('skala-lacio')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 14 -->
+            <div class="card">
+                <img src="skala expert.jpg" alt="skala expert">
+                <div class="card-titulo"><h3>Crema Skala expert</h3></div>
+                <div class="card-descripcion">
+                    <p>$7.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('skala-expert', -1)">-</button>
+                        <span id="qty-skala-expert">1</span>
+                        <button onclick="cambiarCantidad('skala-expert', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('skala-expert')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 15 -->
+            <div class="card">
+                <img src="cepillo para lacias.png" alt="cepillo para lacias">
+                <div class="card-titulo"><h3>Cepillo para lacias</h3></div>
+                <div class="card-descripcion">
+                    <p>$5.000</p>
+                    <div class="cantidad">
+                        <button onclick="cambiarCantidad('cepillo-para-lacias', -1)">-</button>
+                        <span id="qty-cepillo-para-lacias">1</span>
+                        <button onclick="cambiarCantidad('cepillo-para-lacias', 1)">+</button>
+                    </div>
+                    <button onclick="agregarAlCarritoConCantidad('cepillo-para-lacias')">Comprar</button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; Make up butterfly - Todos los derechos reservados
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+    <script src="scrip.js"></script>
+</body>
+</html>
+
